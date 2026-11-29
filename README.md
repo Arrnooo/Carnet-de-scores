@@ -45,7 +45,7 @@ L'installation se fait en trois étapes : [le serveur](#1-installer-le-serveur),
 
 ## 1. Installer le serveur
 
-Choisis **une seule** des trois méthodes. Dans les commandes, remplace `UTILISATEUR/DEPOT`
+Choisis **une seule** des trois méthodes. Dans les commandes, remplace `Arrnooo/Carnet-de-scores`
 par l'adresse de ce dépôt.
 
 ### Proxmox (automatique)
@@ -53,8 +53,8 @@ par l'adresse de ce dépôt.
 Dans le *Shell* du nœud Proxmox :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/UTILISATEUR/DEPOT/main/proxmox.sh -o proxmox.sh
-bash proxmox.sh UTILISATEUR/DEPOT
+curl -fsSL https://raw.githubusercontent.com/Arrnooo/Carnet-de-scores/main/proxmox.sh -o proxmox.sh
+bash proxmox.sh Arrnooo/Carnet-de-scores
 ```
 
 Le script crée un conteneur Debian non privilégié (1 cœur, 256 Mo, 4 Go), puis installe le
@@ -67,7 +67,7 @@ En root :
 
 ```bash
 apt update && apt install -y git
-git clone https://github.com/UTILISATEUR/DEPOT.git carnet
+git clone https://github.com/Arrnooo/Carnet-de-scores.git carnet
 bash carnet/installer.sh
 ```
 
@@ -87,7 +87,12 @@ génèrent et l'affichent à la fin. Pour le relire sur le serveur : `cat /etc/c
 
 ## 2. Fabriquer l'application
 
-Le dépôt contient le code source, sans fichier APK prêt à installer.
+### APK prêt à installer
+
+Télécharge `CarnetDeScores-1.2.apk` depuis la page **Releases** du dépôt, puis passe à
+[l'installation sur le téléphone](#installation-sur-le-téléphone). Les sections suivantes ne
+servent qu'à le compiler toi-même. Un APK que tu compiles porte une autre signature : il ne
+s'installe pas par-dessus celui des Releases.
 
 ### Avec Debian ou Ubuntu
 
@@ -169,7 +174,7 @@ Une mécanique qui n'entre dans aucun de ces types demande de modifier l'applica
 
 | Quoi | Comment |
 |---|---|
-| Serveur Proxmox | `pct exec NUMERO -- bash /root/installer.sh UTILISATEUR/DEPOT` |
+| Serveur Proxmox | `pct exec NUMERO -- bash /root/installer.sh Arrnooo/Carnet-de-scores` |
 | Serveur Debian | `git -C carnet pull && bash carnet/installer.sh` |
 | Serveur Docker | remplace les fichiers (garde ton jeton et `donnees/`), puis `docker compose restart` |
 | Application | augmente le numéro de version dans `compiler.sh` et `android/app/build.gradle`, recompile avec **la même clé**, installe par-dessus |

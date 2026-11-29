@@ -1,0 +1,7 @@
+*.jks
+*.keystore
+*.apk
+*.zip
+*.env
+serveur/donnees/
+__pycache__/

@@ -1,0 +1,14 @@
+services:
+  carnet:
+    image: python:3.13-alpine
+    container_name: carnet-scores
+    restart: unless-stopped
+    working_dir: /app
+    command: python serveur.py
+    environment:
+      JETON: "CHANGE-MOI-par-une-longue-phrase"
+    volumes:
+      - ./:/app
+    ports:
+      # Pour n'écouter que sur une adresse de la machine : "192.168.1.10:8765:8765"
+      - "8765:8765"

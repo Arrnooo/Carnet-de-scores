@@ -1,0 +1,12 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'fr.maison.carnet'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'fr.maison.carnet'
+        minSdk 26
+        targetSdk 34
+        versionCode 3
+        versionName '1.2'
+    }
+}
