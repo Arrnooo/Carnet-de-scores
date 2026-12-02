@@ -45,7 +45,7 @@ L'installation se fait en trois étapes : [le serveur](#1-installer-le-serveur),
 
 ## 1. Installer le serveur
 
-Choisis **une seule** des trois méthodes. Dans les commandes, remplace `Arrnooo/Carnet-de-scores`
+Choisis **une seule** des trois méthodes. Dans les commandes, remplace `UTILISATEUR/DEPOT`
 par l'adresse de ce dépôt.
 
 ### Proxmox (automatique)
@@ -53,8 +53,8 @@ par l'adresse de ce dépôt.
 Dans le *Shell* du nœud Proxmox :
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/Arrnooo/Carnet-de-scores/main/proxmox.sh -o proxmox.sh
-bash proxmox.sh Arrnooo/Carnet-de-scores
+curl -fsSL https://raw.githubusercontent.com/UTILISATEUR/DEPOT/main/proxmox.sh -o proxmox.sh
+bash proxmox.sh UTILISATEUR/DEPOT
 ```
 
 Le script crée un conteneur Debian non privilégié (1 cœur, 256 Mo, 4 Go), puis installe le
@@ -67,7 +67,7 @@ En root :
 
 ```bash
 apt update && apt install -y git
-git clone https://github.com/Arrnooo/Carnet-de-scores.git carnet
+git clone https://github.com/UTILISATEUR/DEPOT.git carnet
 bash carnet/installer.sh
 ```
 
@@ -89,7 +89,7 @@ génèrent et l'affichent à la fin. Pour le relire sur le serveur : `cat /etc/c
 
 ### APK prêt à installer
 
-Télécharge `CarnetDeScores-1.2.apk` depuis la page **Releases** du dépôt, puis passe à
+Télécharge `CarnetDeScores-1.3.apk` depuis la page **Releases** du dépôt, puis passe à
 [l'installation sur le téléphone](#installation-sur-le-téléphone). Les sections suivantes ne
 servent qu'à le compiler toi-même. Un APK que tu compiles porte une autre signature : il ne
 s'installe pas par-dessus celui des Releases.
@@ -157,24 +157,21 @@ En cas de modifications concurrentes :
 **Jeu simple** : bouton *Ajouter un jeu* (nombre de joueurs, sens du score, condition de fin,
 total fixe par manche, scores négatifs).
 
-**Jeu à mécanique particulière** : ajoute une entrée dans `serveur/jeux.json`, puis relance
-l'installation (ou redémarre le conteneur Docker). Les nouveaux identifiants sont ajoutés ;
-les jeux déjà connus du serveur ne sont pas modifiés.
+**Import JSON** : *Ajouter un jeu → Importer un jeu*. Colle le JSON ou choisis un fichier ;
+l'application le vérifie, signale les erreurs, puis l'enregistre et le synchronise.
+Le format est décrit dans [docs/FORMAT-JEU.md](docs/FORMAT-JEU.md), avec une consigne pour
+faire écrire le JSON par un assistant IA. Trois types couvrent les jeux fournis : `manches`,
+`pari` et `fiche`. Une mécanique qui n'entre dans aucun de ces types demande de modifier l'application.
 
-| `type` | Usage | Champs principaux | Exemple |
-|---|---|---|---|
-| `manches` | points saisis à chaque manche | `fin` (`score` ou `manches`), `totalManche`, `negatif`, `double` | `papayoo` |
-| `pari` | annonces et plis | `manchesParJoueurs`, `bonus`, `parPli`, `malus` | `wizard` |
-| `fiche` | décompte unique | `champs` de type `produits`, `bonus`, `triangle` ou `nombre` | `kingdomino` |
-
-Champs communs : `nom`, `type`, `min`, `max` (joueurs), `sens` (`haut` ou `bas`) et `aide`.
-Une mécanique qui n'entre dans aucun de ces types demande de modifier l'application.
+**Jeu fourni d'office** : ajoute-le à `serveur/jeux.json`, puis relance l'installation (ou
+redémarre le conteneur Docker). Les nouveaux identifiants sont ajoutés ; les jeux déjà connus
+du serveur ne sont pas modifiés.
 
 ## Mettre à jour
 
 | Quoi | Comment |
 |---|---|
-| Serveur Proxmox | `pct exec NUMERO -- bash /root/installer.sh Arrnooo/Carnet-de-scores` |
+| Serveur Proxmox | `pct exec NUMERO -- bash /root/installer.sh UTILISATEUR/DEPOT` |
 | Serveur Debian | `git -C carnet pull && bash carnet/installer.sh` |
 | Serveur Docker | remplace les fichiers (garde ton jeton et `donnees/`), puis `docker compose restart` |
 | Application | augmente le numéro de version dans `compiler.sh` et `android/app/build.gradle`, recompile avec **la même clé**, installe par-dessus |

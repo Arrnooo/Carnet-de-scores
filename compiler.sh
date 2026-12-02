@@ -7,7 +7,7 @@ T=$(mktemp -d); mkdir "$T/classes"
 sed 's/<manifest xmlns:android="[^"]*"/& package="fr.maison.carnet"/' $M/AndroidManifest.xml > "$T/AndroidManifest.xml"
 javac -nowarn --release 8 -classpath $J -d "$T/classes" $M/java/fr/maison/carnet/MainActivity.java
 dalvik-exchange --dex --min-sdk-version=26 --output="$T/classes.dex" "$T/classes"
-aapt package -f -M "$T/AndroidManifest.xml" -I $J -A $M/assets --min-sdk-version 26 --target-sdk-version 34 --version-code 3 --version-name 1.2 -F "$T/brut.apk"
+aapt package -f -M "$T/AndroidManifest.xml" -I $J -A $M/assets --min-sdk-version 26 --target-sdk-version 34 --version-code 4 --version-name 1.3 -F "$T/brut.apk"
 (cd "$T" && aapt add brut.apk classes.dex >/dev/null)
 zipalign -f 4 "$T/brut.apk" "$T/aligne.apk"
 CLE=${CLE:-cle.jks}
