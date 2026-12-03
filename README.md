@@ -39,12 +39,11 @@ Deux versions du même carnet, au choix selon la façon dont tu veux sauvegarder
 | Mise en place | ouvrir une adresse web | installer un serveur, puis l'APK |
 | Bibliothèque de jeux | oui | oui |
 
-### Version web : publier avec GitHub Pages
+### Version web
 
-1. Sur GitHub : *Settings → Pages*.
-2. *Source* : **Deploy from a branch**, branche `main`, dossier **/docs**.
-3. L'adresse obtenue (`https://UTILISATEUR.github.io/DEPOT/`) est celle de l'application. Ouvre-la, puis
-   « Installer » ou « Ajouter à l'écran d'accueil ».
+Adresse : **https://arrnooo.github.io/Carnet-de-scores/**
+
+Ouvre-la dans le navigateur, puis « Installer » ou « Ajouter à l'écran d'accueil ».
 
 Après la première ouverture avec Internet, l'application démarre sans réseau. Les données restent
 dans le navigateur : sans sauvegarde, elles disparaissent si on vide les données du site (ou, sur

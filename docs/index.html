@@ -228,7 +228,7 @@ const donneesExport=()=>({format:'carnet-de-scores',version:1,date:new Date().to
 const noteSauv=()=>{L={...L,derniereSauv:Date.now()};ecrireLocal(L);const d=$('#dersauv');if(d)d.textContent=derSauv()};
 const derSauv=()=>{if(!L.derniereSauv)return'Aucune sauvegarde faite pour l’instant.';const j=Math.floor((Date.now()-L.derniereSauv)/864e5);return'Dernière sauvegarde : '+(j<1?'aujourd’hui':'il y a '+j+' jour'+(j>1?'s':''))+'.'};
 async function partagerSauvegarde(){const nom='carnet-de-scores-'+new Date().toISOString().slice(0,10)+'.json',f=new File([JSON.stringify(donneesExport(),null,1)],nom,{type:'application/json'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sauvegarde Carnet de scores'});noteSauv();toast('Sauvegarde partagée.')}catch(e){if(e.name!=='AbortError')toast('Partage impossible : utilise « Télécharger un fichier ».')}}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sauvegarde Carnet de scores'});noteSauv();toast('Sauvegarde partagée.')}catch(e){if(e.name!=='AbortError')toast('Partage impossible ('+e.name+') : utilise « Télécharger un fichier ».')}}
  else{toast('Le partage de fichier n’est pas disponible ici : le fichier est téléchargé à la place.');exporterFichier()}}
 function exporterFichier(){const blob=new Blob([JSON.stringify(donneesExport(),null,1)],{type:'application/json'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download='carnet-de-scores-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);noteSauv();toast('Sauvegarde préparée. Si rien ne se télécharge, utilise « Copier le texte ».')}
