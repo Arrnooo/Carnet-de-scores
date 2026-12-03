@@ -211,7 +211,7 @@ du serveur ne sont pas modifiés.
 | Serveur Debian | `git -C carnet pull && bash carnet/installer.sh` |
 | Serveur Docker | remplace les fichiers (garde ton jeton et `donnees/`), puis `docker compose restart` |
 | Version web | publie les changements sur GitHub ; change `VERSION` dans `docs/sw.js` pour que les appareils récupèrent la nouvelle version |
-| APK | augmente le numéro de version dans `compiler.sh` et `android/app/build.gradle`, recompile avec **la même clé**, installe par-dessus |
+| APK | augmente le **code de version** (`--version-code` dans `compiler.sh`, `versionCode` dans `android/app/build.gradle`) : Android refuse une mise à jour dont le code n'est pas supérieur. Recompile avec **la même clé**, installe par-dessus |
 
 Une mise à jour par les scripts conserve le jeton et les données.
 

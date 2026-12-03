@@ -1,6 +1,6 @@
 /* Service worker : met l'application en cache pour l'utiliser hors ligne.
    Changer VERSION à chaque nouvelle version de l'application. */
-const VERSION = 'carnet-1.6';
+const VERSION = 'carnet-1.0';
 const FICHIERS = ['./', 'index.html', 'manifest.webmanifest', 'icons/icone-192.png', 'icons/icone-512.png', 'icons/icone-maskable-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
