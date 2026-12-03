@@ -1,25 +1,57 @@
 # Carnet de scores
 
 Compteur de points pour jeux de société, sans publicité ni compte en ligne.
-Une application Android qui fonctionne hors ligne et se synchronise entre plusieurs
-téléphones grâce à un petit serveur hébergé chez soi.
+Deux versions du même carnet, au choix selon la façon dont tu veux sauvegarder tes données :
+
+- **Application web** (GitHub Pages) : installable, 100 % hors ligne, données sur l'appareil,
+  sauvegarde par partage de fichier.
+- **APK Android** : synchronisée entre plusieurs téléphones grâce à un petit serveur hébergé
+  chez soi (Proxmox, Debian ou Docker).
 
 <p>
-  <img src="docs/accueil.png" width="260" alt="Écran d'accueil">
-  <img src="docs/partie.png" width="260" alt="Partie en cours">
-  <img src="docs/stats.png" width="260" alt="Statistiques">
+  <img src="docs/captures/accueil.png" width="260" alt="Écran d'accueil">
+  <img src="docs/captures/partie.png" width="260" alt="Partie en cours">
+  <img src="docs/captures/stats.png" width="260" alt="Statistiques">
 </p>
 
 *Captures réalisées avec des données fictives.*
 
 ## Fonctionnalités
 
-- **9 jeux fournis** : 6 qui prend, Les Cinq Rois, Flip 7, Kingdomino, Papayoo, Qwixx, Skyjo, Uno, Wizard
+- **10 jeux dans la bibliothèque** (dossier [`jeux/`](jeux/)) : 6 qui prend, Les Cinq Rois, Flip 7, Kingdomino, Papayoo, Qwixx, Skyjo, Trio, Uno, Wizard
 - **Calculs assistés** : dernier score complété quand le total d'une manche est fixe, annonces et plis, domaines et couronnes, score doublé
-- **Ajout de jeux** simples depuis l'application
+- **Bibliothèque de jeux en ligne** : ajout en un appui depuis l'application (*Ajouter un jeu → Bibliothèque en ligne*)
+- **Ajout de jeux** simples ou par import JSON depuis l'application
 - **Joueurs, historique et statistiques** : taux de victoire, séries, records, duels
-- **Hors ligne**, avec synchronisation automatique dès que le serveur est joignable
+- **Hors ligne** : jouer ne demande jamais de réseau
+- **APK** : synchronisation automatique dès que le serveur est joignable
+- **Version web** : aucune donnée envoyée, sauvegarde par partage de fichier
 - **Choix proposé** quand deux téléphones ont saisi différemment la même manche
+
+## Quelle version choisir ?
+
+| | **Application web** | **APK Android** |
+|---|---|---|
+| Pour qui | toute personne, Android ou iPhone | Android, plusieurs joueurs qui partagent leurs parties |
+| Données | sur l'appareil seulement | sur chaque téléphone et sur ton serveur |
+| Sauvegarde | bouton **Partager** (Drive, OneDrive, e-mail…), fichier ou texte | le serveur garde une copie ; restauration depuis un texte possible |
+| Synchronisation | non | oui, automatique |
+| Mise en place | ouvrir une adresse web | installer un serveur, puis l'APK |
+| Bibliothèque de jeux | oui | oui |
+
+### Version web : publier avec GitHub Pages
+
+1. Sur GitHub : *Settings → Pages*.
+2. *Source* : **Deploy from a branch**, branche `main`, dossier **/docs**.
+3. L'adresse obtenue (`https://UTILISATEUR.github.io/DEPOT/`) est celle de l'application. Ouvre-la, puis
+   « Installer » ou « Ajouter à l'écran d'accueil ».
+
+Après la première ouverture avec Internet, l'application démarre sans réseau. Les données restent
+dans le navigateur : sans sauvegarde, elles disparaissent si on vide les données du site (ou, sur
+iPhone, si le site n'est pas ouvert pendant longtemps). L'application rappelle de sauvegarder
+après 30 jours.
+
+Les sections 1 à 3 ci-dessous ne concernent que l'**APK avec synchronisation**.
 
 ## Comment ça marche
 
@@ -123,7 +155,7 @@ jour oblige à désinstaller l'application, ce qui efface les données non synch
 ## 3. Connecter les téléphones
 
 1. Connecte le téléphone au réseau de la maison (ou active le VPN).
-2. Dans l'application, ouvre l'onglet **Synchro**.
+2. Au premier lancement, la barre du haut indique « Synchro à configurer » : ouvre l'onglet **Réglages**.
 3. Saisis l'adresse `http://IP-DU-SERVEUR:8765` et le jeton, puis **Enregistrer**.
 4. L'indicateur en haut de l'écran doit afficher **À jour**.
 
@@ -159,9 +191,14 @@ total fixe par manche, scores négatifs).
 
 **Import JSON** : *Ajouter un jeu → Importer un jeu*. Colle le JSON ou choisis un fichier ;
 l'application le vérifie, signale les erreurs, puis l'enregistre et le synchronise.
-Le format est décrit dans [docs/FORMAT-JEU.md](docs/FORMAT-JEU.md), avec une consigne pour
+Le format est décrit dans [jeux/FORMAT.md](jeux/FORMAT.md), avec une consigne pour
 faire écrire le JSON par un assistant IA. Trois types couvrent les jeux fournis : `manches`,
 `pari` et `fiche`. Une mécanique qui n'entre dans aucun de ces types demande de modifier l'application.
+
+**Bibliothèque en ligne** : *Ajouter un jeu → Bibliothèque en ligne → Charger*, puis **Ajouter**.
+L'application lit `jeux/index.json` sur GitHub (adresse modifiable, https obligatoire) ; aucune
+connexion n'a lieu tant que tu ne touches pas *Charger*. Chaque fichier est vérifié comme un
+import JSON avant d'être enregistré. Pour proposer un jeu, voir [jeux/README.md](jeux/README.md).
 
 **Jeu fourni d'office** : ajoute-le à `serveur/jeux.json`, puis relance l'installation (ou
 redémarre le conteneur Docker). Les nouveaux identifiants sont ajoutés ; les jeux déjà connus
@@ -174,7 +211,8 @@ du serveur ne sont pas modifiés.
 | Serveur Proxmox | `pct exec NUMERO -- bash /root/installer.sh UTILISATEUR/DEPOT` |
 | Serveur Debian | `git -C carnet pull && bash carnet/installer.sh` |
 | Serveur Docker | remplace les fichiers (garde ton jeton et `donnees/`), puis `docker compose restart` |
-| Application | augmente le numéro de version dans `compiler.sh` et `android/app/build.gradle`, recompile avec **la même clé**, installe par-dessus |
+| Version web | publie les changements sur GitHub ; change `VERSION` dans `docs/sw.js` pour que les appareils récupèrent la nouvelle version |
+| APK | augmente le numéro de version dans `compiler.sh` et `android/app/build.gradle`, recompile avec **la même clé**, installe par-dessus |
 
 Une mise à jour par les scripts conserve le jeton et les données.
 
@@ -183,6 +221,9 @@ Une mise à jour par les scripts conserve le jeton et les données.
 - Proxmox : planifie une sauvegarde du conteneur.
 - Debian : sauvegarde `/var/lib/carnet/`, service arrêté (`systemctl stop carnet`).
 - Docker : sauvegarde `serveur/donnees/`, conteneur arrêté.
+- Le serveur est la copie de secours de l'APK : sauvegarde-le (voir ci-dessus).
+- Version web : *Réglages → Partager la sauvegarde*, à refaire de temps en temps.
+- En cas de perte : *Réglages → Restauration* (APK et web) ajoute les données d'une sauvegarde sans modifier l'existant.
 
 ## Dépannage
 
@@ -196,22 +237,27 @@ Une mise à jour par les scripts conserve le jeton et les données.
 ## Organisation du dépôt
 
 ```
+docs/                      l'application web (index.html, manifest, service worker, icônes) et les captures
+jeux/                      bibliothèque de jeux (un fichier JSON par jeu) et FORMAT.md
+outils/jeux.py             vérifie les jeux et génère jeux/index.json
+.github/workflows/         vérification automatique de la bibliothèque
+serveur/                   serveur, liste des jeux, configuration Docker
+android/                   enveloppe Android (reprend docs/ comme contenu)
 proxmox.sh                 création du conteneur Proxmox
 installer.sh               installation et mise à jour du serveur
 compiler.sh                fabrication de l'APK sans Android Studio
-serveur/                   serveur, liste des jeux, configuration Docker
-android/                   application (interface : app/src/main/assets/index.html)
-docs/                      captures d'écran
 ```
 
-La liste initiale des jeux est aussi intégrée à `index.html` (`JEUX_INITIAUX`) pour le
+La liste initiale des jeux est aussi intégrée à `docs/index.html` (`JEUX_INITIAUX`) pour le
 premier lancement hors ligne.
 
 ## État du projet
 
-Projet personnel. La synchronisation a été testée avec des appareils simulés dans un
-navigateur. L'APK sur différents téléphones, la création du conteneur Proxmox, Docker et la
-compilation avec Android Studio restent à valider. Les retours sont bienvenus.
+Projet personnel. Les deux versions ont été testées avec des navigateurs simulés (hors ligne,
+réglages, bibliothèque, sauvegarde, synchronisation entre deux appareils). **Pas encore validé** sur
+de vrais appareils : l'APK en synchronisation avec le serveur, le chargement de la bibliothèque dans
+l'APK, le bouton Partager (téléphone, iPhone), l'installation depuis GitHub Pages, ainsi que la
+création du conteneur Proxmox, Docker et la compilation avec Android Studio. Les retours sont bienvenus.
 
 Les noms de jeux appartiennent à leurs propriétaires respectifs. Ce projet n'est affilié à
 aucun éditeur. Vérifie les règles de score avec celles de ton édition.

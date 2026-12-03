@@ -1,0 +1,43 @@
+{
+  "nom": "Qwixx",
+  "description": "Croix par couleur (nombres triangulaires) et −5 par coup manqué.",
+  "source": "https://www.regles-du-jeu.net (barème : nombres triangulaires, cadenas compté comme une croix, −5 par coup manqué)",
+  "type": "fiche",
+  "min": 2,
+  "max": 5,
+  "sens": "haut",
+  "aide": "Nombre de croix par couleur, cadenas compris. Chaque coup manqué : −5.",
+  "champs": [
+    {
+      "id": "rouge",
+      "label": "Rouge",
+      "type": "triangle",
+      "max": 12
+    },
+    {
+      "id": "jaune",
+      "label": "Jaune",
+      "type": "triangle",
+      "max": 12
+    },
+    {
+      "id": "vert",
+      "label": "Vert",
+      "type": "triangle",
+      "max": 12
+    },
+    {
+      "id": "bleu",
+      "label": "Bleu",
+      "type": "triangle",
+      "max": 12
+    },
+    {
+      "id": "rate",
+      "label": "Coups manqués",
+      "type": "nombre",
+      "mult": -5,
+      "max": 4
+    }
+  ]
+}

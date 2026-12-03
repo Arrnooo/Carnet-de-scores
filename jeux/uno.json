@@ -1,0 +1,12 @@
+{
+  "nom": "Uno",
+  "description": "Manches cumulées jusqu'à 500 points.",
+  "type": "manches",
+  "min": 2,
+  "max": 10,
+  "sens": "haut",
+  "fin": {
+    "score": 500
+  },
+  "aide": "Le gagnant de la manche marque les cartes restantes. Chiffre : sa valeur. +2, Inversion, Passer : 20. Jokers : 50. Mélange et personnalisables : 40."
+}

@@ -1,0 +1,13 @@
+{
+  "nom": "Papayoo",
+  "description": "4 manches de 250 points : le dernier score se complète tout seul.",
+  "type": "manches",
+  "min": 3,
+  "max": 8,
+  "sens": "bas",
+  "fin": {
+    "manches": 4
+  },
+  "aide": "250 points par manche. Le dernier score se complète tout seul.",
+  "totalManche": 250
+}

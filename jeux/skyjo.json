@@ -1,0 +1,14 @@
+{
+  "nom": "Skyjo",
+  "description": "Manches jusqu'à 100 points, score négatif possible, doublement du score de celui qui termine.",
+  "type": "manches",
+  "min": 2,
+  "max": 8,
+  "sens": "bas",
+  "fin": {
+    "score": 100
+  },
+  "aide": "Fin dès qu'un joueur atteint 100. Indique qui a fini la manche : son score positif double s'il n'est pas strictement le plus bas.",
+  "negatif": true,
+  "double": true
+}

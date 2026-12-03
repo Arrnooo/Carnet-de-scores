@@ -1,0 +1,12 @@
+{
+  "nom": "6 qui prend",
+  "description": "Têtes de bœuf cumulées, la partie s'arrête au-delà de 66.",
+  "type": "manches",
+  "min": 2,
+  "max": 10,
+  "sens": "bas",
+  "fin": {
+    "score": 67
+  },
+  "aide": "Fin quand un joueur dépasse 66 têtes de bœuf."
+}

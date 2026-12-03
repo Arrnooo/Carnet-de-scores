@@ -20,7 +20,7 @@ read -rp "Créer le conteneur $CTID en $IP ? (o/N) : " OK
 [ "$OK" = o ] || exit 0
 
 pveam update >/dev/null
-MODELE=$(pveam available --section system | awk '$2 ~ /^debian-1[23]-standard/{print $2}' | sort -V | tail -1)
+MODELE=$(pveam available --section system | awk '$2 ~ /^debian-1[23]-standard/{print $2}' | grep "_$(dpkg --print-architecture)[.]" | sort -V | tail -1)
 [ -n "$MODELE" ] || { echo "Aucun modèle Debian 12 ou 13 trouvé."; exit 1; }
 pveam list "$MODELES" | grep -q "$MODELE" || pveam download "$MODELES" "$MODELE"
 

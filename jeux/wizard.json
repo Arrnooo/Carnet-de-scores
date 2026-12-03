@@ -1,0 +1,18 @@
+{
+  "nom": "Wizard",
+  "description": "Annonces et plis : 20 points de bonus + 10 par pli, malus de 10 par pli d'écart.",
+  "type": "pari",
+  "min": 3,
+  "max": 6,
+  "sens": "haut",
+  "manchesParJoueurs": {
+    "3": 20,
+    "4": 15,
+    "5": 12,
+    "6": 10
+  },
+  "bonus": 20,
+  "parPli": 10,
+  "malus": 10,
+  "aide": "Annonce juste : 20 + 10 par pli. Sinon : −10 par pli d'écart."
+}

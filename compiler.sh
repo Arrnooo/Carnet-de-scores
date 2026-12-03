@@ -3,11 +3,13 @@
 set -e
 cd "$(dirname "$0")"
 M=android/app/src/main; J=/usr/lib/android-sdk/platforms/android-23/android.jar
-T=$(mktemp -d); mkdir "$T/classes"
+T=$(mktemp -d); mkdir "$T/classes" "$T/assets"
+# les fichiers de l'application web (docs/) deviennent le contenu de l'APK, sans captures ni service worker
+cp -r docs/index.html docs/icons "$T/assets/"
 sed 's/<manifest xmlns:android="[^"]*"/& package="fr.maison.carnet"/' $M/AndroidManifest.xml > "$T/AndroidManifest.xml"
 javac -nowarn --release 8 -classpath $J -d "$T/classes" $M/java/fr/maison/carnet/MainActivity.java
 dalvik-exchange --dex --min-sdk-version=26 --output="$T/classes.dex" "$T/classes"
-aapt package -f -M "$T/AndroidManifest.xml" -I $J -A $M/assets --min-sdk-version 26 --target-sdk-version 34 --version-code 4 --version-name 1.3 -F "$T/brut.apk"
+aapt package -f -M "$T/AndroidManifest.xml" -I $J -A "$T/assets" --min-sdk-version 26 --target-sdk-version 34 --version-code 6 --version-name 1.5 -F "$T/brut.apk"
 (cd "$T" && aapt add brut.apk classes.dex >/dev/null)
 zipalign -f 4 "$T/brut.apk" "$T/aligne.apk"
 CLE=${CLE:-cle.jks}

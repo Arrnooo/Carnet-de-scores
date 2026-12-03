@@ -1,0 +1,76 @@
+{
+  "format": "carnet-de-scores-bibliotheque",
+  "version": 1,
+  "jeux": [
+    {
+      "nom": "6 qui prend",
+      "fichier": "6-qui-prend.json",
+      "min": 2,
+      "max": 10,
+      "description": "Têtes de bœuf cumulées, la partie s'arrête au-delà de 66."
+    },
+    {
+      "nom": "Flip 7",
+      "fichier": "flip-7.json",
+      "min": 3,
+      "max": 18,
+      "description": "Manches cumulées jusqu'à 200 points."
+    },
+    {
+      "nom": "Kingdomino",
+      "fichier": "kingdomino.json",
+      "min": 2,
+      "max": 4,
+      "description": "Domaines : cases × couronnes, plus bonus Empire du milieu et Harmonie."
+    },
+    {
+      "nom": "Les Cinq Rois",
+      "fichier": "cinq-rois.json",
+      "min": 2,
+      "max": 7,
+      "description": "11 manches, le moins de points gagne."
+    },
+    {
+      "nom": "Papayoo",
+      "fichier": "papayoo.json",
+      "min": 3,
+      "max": 8,
+      "description": "4 manches de 250 points : le dernier score se complète tout seul."
+    },
+    {
+      "nom": "Qwixx",
+      "fichier": "qwixx.json",
+      "min": 2,
+      "max": 5,
+      "description": "Croix par couleur (nombres triangulaires) et −5 par coup manqué."
+    },
+    {
+      "nom": "Skyjo",
+      "fichier": "skyjo.json",
+      "min": 2,
+      "max": 8,
+      "description": "Manches jusqu'à 100 points, score négatif possible, doublement du score de celui qui termine."
+    },
+    {
+      "nom": "Trio",
+      "fichier": "trio.json",
+      "min": 3,
+      "max": 6,
+      "description": "Une victoire par partie : 3 trios, ou victoire immédiate (trio de 7, trios liés)."
+    },
+    {
+      "nom": "Uno",
+      "fichier": "uno.json",
+      "min": 2,
+      "max": 10,
+      "description": "Manches cumulées jusqu'à 500 points."
+    },
+    {
+      "nom": "Wizard",
+      "fichier": "wizard.json",
+      "min": 3,
+      "max": 6,
+      "description": "Annonces et plis : 20 points de bonus + 10 par pli, malus de 10 par pli d'écart."
+    }
+  ]
+}

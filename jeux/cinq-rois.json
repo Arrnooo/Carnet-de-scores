@@ -1,0 +1,12 @@
+{
+  "nom": "Les Cinq Rois",
+  "description": "11 manches, le moins de points gagne.",
+  "type": "manches",
+  "min": 2,
+  "max": 7,
+  "sens": "bas",
+  "fin": {
+    "manches": 11
+  },
+  "aide": "11 manches. Valet 11, Dame 12, Roi 13, atout de la manche 20, Joker 50."
+}

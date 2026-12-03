@@ -1,0 +1,30 @@
+{
+  "nom": "Kingdomino",
+  "description": "Domaines : cases × couronnes, plus bonus Empire du milieu et Harmonie.",
+  "type": "fiche",
+  "min": 2,
+  "max": 4,
+  "sens": "haut",
+  "aide": "Chaque domaine vaut cases × couronnes. En cas d'égalité : plus grand domaine, puis le plus de couronnes (désigne le gagnant à la fin).",
+  "champs": [
+    {
+      "id": "dom",
+      "label": "Domaines avec couronnes",
+      "type": "produits",
+      "a": "cases",
+      "b": "couronnes"
+    },
+    {
+      "id": "milieu",
+      "label": "Empire du milieu (option)",
+      "type": "bonus",
+      "points": 10
+    },
+    {
+      "id": "harmonie",
+      "label": "Harmonie (option)",
+      "type": "bonus",
+      "points": 5
+    }
+  ]
+}

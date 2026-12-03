@@ -1,0 +1,12 @@
+{
+  "nom": "Flip 7",
+  "description": "Manches cumulées jusqu'à 200 points.",
+  "type": "manches",
+  "min": 3,
+  "max": 18,
+  "sens": "haut",
+  "fin": {
+    "score": 200
+  },
+  "aide": "Fin à 200 points. Ordre : cartes nombres, ×2, bonus, puis +15 si Flip 7."
+}

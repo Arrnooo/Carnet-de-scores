@@ -1,0 +1,25 @@
+{
+  "nom": "Trio",
+  "description": "Une victoire par partie : 3 trios, ou victoire immédiate (trio de 7, trios liés).",
+  "source": "Pas de barème officiel de points : le jeu est modélisé comme une victoire par partie (3 trios gagnent). À ajuster selon tes règles maison.",
+  "type": "fiche",
+  "min": 3,
+  "max": 6,
+  "sens": "haut",
+  "aide": "Une partie = une victoire. Saisis les trios de chaque joueur (3 trios gagnent). Coche la victoire immédiate pour le trio de 7, ou pour 2 trios liés en mode piquant.",
+  "champs": [
+    {
+      "id": "trios",
+      "label": "Trios gagnés",
+      "type": "nombre",
+      "mult": 1,
+      "max": 3
+    },
+    {
+      "id": "immediate",
+      "label": "Victoire immédiate (trio de 7 ou trios liés)",
+      "type": "bonus",
+      "points": 3
+    }
+  ]
+}

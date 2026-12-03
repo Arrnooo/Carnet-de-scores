@@ -1,0 +1,17 @@
+{
+  "name": "Carnet de scores",
+  "short_name": "Carnet",
+  "description": "Compteur de points pour jeux de société, sans publicité, utilisable hors ligne.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef3f1",
+  "theme_color": "#eef3f1",
+  "icons": [
+    {"src": "icons/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
