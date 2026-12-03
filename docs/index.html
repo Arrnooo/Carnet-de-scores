@@ -227,9 +227,14 @@ async function ajouterBib(url,remplacer){const u=urlHttps(url);if(!u)return;
 const donneesExport=()=>({format:'carnet-de-scores',version:1,date:new Date().toISOString(),jeux:L.docs.jeux,joueurs:L.docs.joueurs,parties:L.docs.parties});
 const noteSauv=()=>{L={...L,derniereSauv:Date.now()};ecrireLocal(L);const d=$('#dersauv');if(d)d.textContent=derSauv()};
 const derSauv=()=>{if(!L.derniereSauv)return'Aucune sauvegarde faite pour l’instant.';const j=Math.floor((Date.now()-L.derniereSauv)/864e5);return'Dernière sauvegarde : '+(j<1?'aujourd’hui':'il y a '+j+' jour'+(j>1?'s':''))+'.'};
-async function partagerSauvegarde(){const nom='carnet-de-scores-'+new Date().toISOString().slice(0,10)+'.json',f=new File([JSON.stringify(donneesExport(),null,1)],nom,{type:'application/json'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Sauvegarde Carnet de scores'});noteSauv();toast('Sauvegarde partagée.')}catch(e){if(e.name!=='AbortError')toast('Partage impossible ('+e.name+') : utilise « Télécharger un fichier ».')}}
- else{toast('Le partage de fichier n’est pas disponible ici : le fichier est téléchargé à la place.');exporterFichier()}}
+async function partagerSauvegarde(){const jour=new Date().toISOString().slice(0,10),texte=JSON.stringify(donneesExport(),null,1);
+ /* certains navigateurs refusent le partage d'un .json : on réessaie en .txt, puis on télécharge */
+ for(const[ext,type]of[['json','application/json'],['txt','text/plain']]){
+  const f=new File([texte],'carnet-de-scores-'+jour+'.'+ext,{type});
+  if(!(navigator.canShare&&navigator.canShare({files:[f]})))continue;
+  try{await navigator.share({files:[f],title:'Sauvegarde Carnet de scores'});noteSauv();toast('Sauvegarde partagée.');return}
+  catch(e){if(e.name==='AbortError')return}}
+ toast('Le partage n’a pas fonctionné ici : le fichier est téléchargé à la place.');exporterFichier()}
 function exporterFichier(){const blob=new Blob([JSON.stringify(donneesExport(),null,1)],{type:'application/json'}),a=document.createElement('a');
  a.href=URL.createObjectURL(blob);a.download='carnet-de-scores-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);noteSauv();toast('Sauvegarde préparée. Si rien ne se télécharge, utilise « Copier le texte ».')}
 async function copierSauvegarde(){const t=JSON.stringify(donneesExport(),null,1),z=$('#sauvj');z.value=t;z.focus();z.select();
@@ -328,7 +333,7 @@ partie(id){const p=S.parties[id];if(!p)return '<p>Partie introuvable.</p>';if(L.
  let end='';if(!fin&&p.manches.length&&draft.edit===null){const w=draft.win??leaders(p);end=`<div class="card"><b>${over(p)?'Partie terminée. Qui gagne ?':'Arrêter ici ? Gagnant(s) :'}</b>${p.joueurs.map(j=>`<label class="row"><input type="checkbox" id="w-${esc(j)}" data-win="${esc(j)}" ${w.includes(j)?'checked':''}> ${esc(nom(j))}</label>`).join('')}<button class="${over(p)?'main':''}" data-act="finish">Enregistrer la victoire</button>${g.type==='fiche'?' <button data-act="edit" data-i="0">Corriger les scores</button>':''}</div>`}
  return `<h1>${esc(p.jeuNom)}</h1><p class="mute">${esc(g.aide)}</p>${fin?'<p class="win">Victoire : '+p.gagnants.map(j=>esc(nom(j))).join(', ')+'</p>':''}${table}${over(p)?end+form:form+end}<p><button class="danger" data-act="delp">${armed==='delp'+id?'Confirmer la suppression':'Supprimer la partie'}</button></p>`}};
 V.reglages=()=>{const restau=`<textarea id="sauvj" rows="4" spellcheck="false" style="width:100%;box-sizing:border-box;font:13px ui-monospace,monospace" placeholder="Pour restaurer : colle ici une sauvegarde, ou choisis un fichier." aria-label="Texte de sauvegarde"></textarea>
-<div class="row"><input type="file" id="sf" accept=".json,application/json" aria-label="Fichier de sauvegarde"><button data-act="sauv-import">Restaurer</button></div><div id="serr" class="danger" role="alert"></div>
+<div class="row"><input type="file" id="sf" accept=".json,.txt,application/json,text/plain" aria-label="Fichier de sauvegarde"><button data-act="sauv-import">Restaurer</button></div><div id="serr" class="danger" role="alert"></div>
 <p class="mute">La restauration ajoute ce qui manque et ne modifie rien d’existant.</p>`;
  return `<h1>Réglages</h1>`+(APK?`<h2>Synchronisation</h2><p class="mute">Les parties sont partagées entre les téléphones grâce à ton serveur. Tu peux jouer sans réseau : la synchronisation se fait au retour du serveur.</p>
 <label class="card row"><input type="checkbox" id="sa" ${L.syncActive?'checked':''}> <span class="grow">Synchroniser avec le serveur</span></label>
