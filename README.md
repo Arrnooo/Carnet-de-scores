@@ -4,7 +4,7 @@ Compteur de points pour jeux de société, sans publicité ni compte en ligne.
 Deux versions du même carnet, au choix selon la façon dont tu veux sauvegarder tes données :
 
 - **Application web** (GitHub Pages) : installable, 100 % hors ligne, données sur l'appareil,
-  sauvegarde par partage de fichier.
+  sauvegarde par téléchargement d'un fichier.
 - **APK Android** : synchronisée entre plusieurs téléphones grâce à un petit serveur hébergé
   chez soi (Proxmox, Debian ou Docker).
 
@@ -25,7 +25,7 @@ Deux versions du même carnet, au choix selon la façon dont tu veux sauvegarder
 - **Joueurs, historique et statistiques** : taux de victoire, séries, records, duels
 - **Hors ligne** : jouer ne demande jamais de réseau
 - **APK** : synchronisation automatique dès que le serveur est joignable
-- **Version web** : aucune donnée envoyée, sauvegarde par partage de fichier
+- **Version web** : aucune donnée envoyée, sauvegarde par fichier téléchargé
 - **Choix proposé** quand deux téléphones ont saisi différemment la même manche
 
 ## Quelle version choisir ?
@@ -34,7 +34,7 @@ Deux versions du même carnet, au choix selon la façon dont tu veux sauvegarder
 |---|---|---|
 | Pour qui | toute personne, Android ou iPhone | Android, plusieurs joueurs qui partagent leurs parties |
 | Données | sur l'appareil seulement | sur chaque téléphone et sur ton serveur |
-| Sauvegarde | bouton **Partager** (Drive, OneDrive, e-mail…), fichier ou texte | le serveur garde une copie ; restauration depuis un texte possible |
+| Sauvegarde | fichier téléchargé (à ranger sur Drive, OneDrive, par e-mail…) ou texte copié | le serveur garde une copie ; restauration depuis un texte possible |
 | Synchronisation | non | oui, automatique |
 | Mise en place | ouvrir une adresse web | installer un serveur, puis l'APK |
 | Bibliothèque de jeux | oui | oui |
@@ -221,7 +221,7 @@ Une mise à jour par les scripts conserve le jeton et les données.
 - Debian : sauvegarde `/var/lib/carnet/`, service arrêté (`systemctl stop carnet`).
 - Docker : sauvegarde `serveur/donnees/`, conteneur arrêté.
 - Le serveur est la copie de secours de l'APK : sauvegarde-le (voir ci-dessus).
-- Version web : *Réglages → Partager la sauvegarde*, à refaire de temps en temps.
+- Version web : *Réglages → Télécharger un fichier*, à refaire de temps en temps, puis dépose le fichier dans ton cloud (Drive, OneDrive…) depuis le gestionnaire de fichiers du téléphone.
 - En cas de perte : *Réglages → Restauration* (APK et web) ajoute les données d'une sauvegarde sans modifier l'existant.
 
 ## Dépannage
@@ -255,7 +255,7 @@ premier lancement hors ligne.
 Projet personnel. Les deux versions ont été testées avec des navigateurs simulés (hors ligne,
 réglages, bibliothèque, sauvegarde, synchronisation entre deux appareils). **Pas encore validé** sur
 de vrais appareils : l'APK en synchronisation avec le serveur, le chargement de la bibliothèque dans
-l'APK, le bouton Partager (téléphone, iPhone), l'installation depuis GitHub Pages, ainsi que la
+l'APK, l'installation depuis GitHub Pages, ainsi que la
 création du conteneur Proxmox, Docker et la compilation avec Android Studio. Les retours sont bienvenus.
 
 Les noms de jeux appartiennent à leurs propriétaires respectifs. Ce projet n'est affilié à
