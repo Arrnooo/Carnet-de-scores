@@ -2,7 +2,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- HTTP en clair autorisé : à n'utiliser qu'à travers WireGuard ou le réseau de la maison -->
-    <application android:label="Carnet de scores" android:allowBackup="false"
+    <application android:label="Carnet de scores" android:icon="@mipmap/ic_launcher" android:allowBackup="false"
         android:usesCleartextTraffic="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true"
             android:windowSoftInputMode="adjustResize"

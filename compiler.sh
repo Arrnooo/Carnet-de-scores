@@ -9,7 +9,7 @@ cp -r docs/index.html docs/icons "$T/assets/"
 sed 's/<manifest xmlns:android="[^"]*"/& package="fr.maison.carnet"/' $M/AndroidManifest.xml > "$T/AndroidManifest.xml"
 javac -nowarn --release 8 -classpath $J -d "$T/classes" $M/java/fr/maison/carnet/MainActivity.java
 dalvik-exchange --dex --min-sdk-version=26 --output="$T/classes.dex" "$T/classes"
-aapt package -f -M "$T/AndroidManifest.xml" -I $J -A "$T/assets" --min-sdk-version 26 --target-sdk-version 34 --version-code 6 --version-name 1.5 -F "$T/brut.apk"
+aapt package -f -M "$T/AndroidManifest.xml" -S $M/res -I $J -A "$T/assets" --min-sdk-version 26 --target-sdk-version 34 --version-code 7 --version-name 1.6 -F "$T/brut.apk"
 (cd "$T" && aapt add brut.apk classes.dex >/dev/null)
 zipalign -f 4 "$T/brut.apk" "$T/aligne.apk"
 CLE=${CLE:-cle.jks}
