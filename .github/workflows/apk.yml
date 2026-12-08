@@ -30,6 +30,15 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;34.0.0" "platforms;android-34" > /dev/null
 
+      - name: Vérifier que les secrets existent
+        env:
+          CLE_B64: ${{ secrets.CLE_JKS_B64 }}
+          MDP: ${{ secrets.MDP_CLE }}
+        run: |
+          [ -n "$CLE_B64" ] || { echo "ERREUR : le secret CLE_JKS_B64 est absent ou vide."; exit 1; }
+          [ -n "$MDP" ] || { echo "ERREUR : le secret MDP_CLE est absent ou vide."; exit 1; }
+          echo "Secrets présents."
+
       - name: Clé de signature (secret GitHub)
         env:
           CLE_B64: ${{ secrets.CLE_JKS_B64 }}
