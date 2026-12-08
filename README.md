@@ -178,6 +178,19 @@ jour oblige à désinstaller l'application, ce qui efface les données non synch
 Fais-le avant de créer des joueurs. Avec WireGuard, l'IP du serveur doit faire partie des
 adresses autorisées (`AllowedIPs`).
 
+### Retrouver le jeton
+
+Le jeton est écrit dans le fichier `/etc/carnet.env` du serveur, sur la ligne `JETON=`.
+
+| Installation | Commande |
+|---|---|
+| Proxmox (à lancer dans le shell de l'hôte Proxmox, `NUMERO` = numéro du conteneur) | `pct exec NUMERO -- grep '^JETON=' /etc/carnet.env` |
+| Debian ou Ubuntu (en root, sur le serveur) | `grep '^JETON=' /etc/carnet.env` |
+| Docker | valeur de `JETON` dans `serveur/docker-compose.yml` |
+
+La commande affiche `JETON=` suivi du jeton : saisis seulement ce qui suit le signe `=`, sans espace.
+Si tu ne connais plus le numéro du conteneur Proxmox : `pct list`.
+
 ## Utilisation
 
 Ajoute les joueurs, choisis un jeu, puis valide chaque manche.
