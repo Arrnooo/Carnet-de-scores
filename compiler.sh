@@ -29,10 +29,17 @@ aapt package -f -M "$T/AndroidManifest.xml" -S $M/res -I "$J" -A "$T/assets" --m
 zipalign -f 4 "$T/brut.apk" "$T/aligne.apk"
 CLE=${CLE:-cle.jks}
 if [ -z "${MDP_CLE:-}" ]; then
-  printf 'Mot de passe de la clé de signature (6 caractères minimum) : '
-  stty -echo; read -r MDP_CLE; stty echo; echo
+  if [ -t 0 ]; then
+    printf 'Mot de passe de la clé de signature (6 caractères minimum) : '
+    stty -echo; read -r MDP_CLE; stty echo; echo
+  else
+    echo "ERREUR : MDP_CLE est vide. Sur GitHub, crée le secret MDP_CLE (Settings > Secrets and variables > Actions > Repository secrets)." >&2; exit 1
+  fi
 fi
 export MDP_CLE
+if [ -n "${CI:-}" ] && [ ! -s "$CLE" ]; then
+  echo "ERREUR : la clé de signature est absente ou vide. Sur GitHub, vérifie le secret CLE_JKS_B64." >&2; exit 1
+fi
 [ -f "$CLE" ] || keytool -genkeypair -keystore "$CLE" -storepass:env MDP_CLE -keypass:env MDP_CLE -alias carnet -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Carnet de scores"
 apksigner sign --ks "$CLE" --ks-key-alias carnet --ks-pass env:MDP_CLE --out CarnetDeScores.apk "$T/aligne.apk"
 apksigner verify --verbose CarnetDeScores.apk | head -6
