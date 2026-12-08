@@ -1,0 +1,12 @@
+name: Vérifier la bibliothèque de jeux
+on:
+  push:
+    paths: ['jeux/**', 'outils/jeux.py']
+  pull_request:
+    paths: ['jeux/**', 'outils/jeux.py']
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 outils/jeux.py --verifier

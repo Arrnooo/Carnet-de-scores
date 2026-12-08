@@ -120,10 +120,27 @@ génèrent et l'affichent à la fin. Pour le relire sur le serveur : `cat /etc/c
 
 ### APK prêt à installer
 
-Télécharge `CarnetDeScores-1.3.apk` depuis la page **Releases** du dépôt, puis passe à
-[l'installation sur le téléphone](#installation-sur-le-téléphone). Les sections suivantes ne
-servent qu'à le compiler toi-même. Un APK que tu compiles porte une autre signature : il ne
-s'installe pas par-dessus celui des Releases.
+Télécharge `CarnetDeScores.apk` depuis la page **Releases** du dépôt (version « APK Android »),
+puis passe à [l'installation sur le téléphone](#installation-sur-le-téléphone). Les sections
+suivantes ne servent qu'à le compiler toi-même. Un APK que tu compiles avec une autre clé porte
+une autre signature : il ne s'installe pas par-dessus celui des Releases.
+
+### Compilation automatique par GitHub (pour le propriétaire du dépôt)
+
+Le fichier `.github/workflows/apk.yml` compile et signe l'APK, puis la publie dans les Releases, à
+chaque modification de l'application et sur demande (onglet *Actions → Compiler l'APK Android →
+Run workflow*). Il lui faut une clé de signature, fournie par deux **secrets** du dépôt
+(*Settings → Secrets and variables → Actions → New repository secret*) :
+
+| Secret | Contenu |
+|---|---|
+| `CLE_JKS_B64` | le fichier `cle.jks` encodé en texte : `base64 -w0 cle.jks` (Linux), `base64 -i cle.jks` (Mac) |
+| `MDP_CLE` | le mot de passe de la clé |
+
+GitHub ne permet jamais de relire un secret : **garde une copie de `cle.jks` et de son mot de
+passe** ailleurs, sans les publier dans le dépôt. Pour mettre à jour une appli déjà installée, la
+clé doit rester la même et le code de version (`--version-code` dans `compiler.sh`, `versionCode`
+dans `android/app/build.gradle`) doit augmenter.
 
 ### Avec Debian ou Ubuntu
 

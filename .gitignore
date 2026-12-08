@@ -5,3 +5,5 @@
 *.env
 serveur/donnees/
 __pycache__/
+cle-jks-base64.txt
+*base64*.txt
