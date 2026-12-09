@@ -127,6 +127,8 @@ une autre signature : il ne s'installe pas par-dessus celui des Releases.
 
 ### Compilation automatique par GitHub (pour le propriétaire du dépôt)
 
+> Astuce : le dossier caché `.github` n'est souvent pas envoyé par glisser-déposer sur le site GitHub. S'il manque, *Add file → Create new file* avec le nom `.github/workflows/apk.yml`.
+
 Le fichier `.github/workflows/apk.yml` compile et signe l'APK, puis la publie dans les Releases, à
 chaque modification de l'application et sur demande (onglet *Actions → Compiler l'APK Android →
 Run workflow*). Il lui faut une clé de signature, fournie par deux **secrets** du dépôt
@@ -137,7 +139,7 @@ Run workflow*). Il lui faut une clé de signature, fournie par deux **secrets** 
 | `CLE_JKS_B64` | le fichier `cle.jks` encodé en texte : `base64 -w0 cle.jks` (Linux), `base64 -i cle.jks` (Mac) |
 | `MDP_CLE` | le mot de passe de la clé |
 
-GitHub ne permet jamais de relire un secret : **garde une copie de `cle.jks` et de son mot de
+Le journal de compilation affiche l'**empreinte SHA-256** de la clé : elle doit être identique d'une compilation à l'autre. Si elle change, les APK ne se mettront plus à jour par-dessus. GitHub ne permet jamais de relire un secret : **garde une copie de `cle.jks` et de son mot de
 passe** ailleurs, sans les publier dans le dépôt. Pour mettre à jour une appli déjà installée, la
 clé doit rester la même et le code de version (`--version-code` dans `compiler.sh`, `versionCode`
 dans `android/app/build.gradle`) doit augmenter.
@@ -251,6 +253,8 @@ Une mise à jour par les scripts conserve le jeton et les données.
 - Debian : sauvegarde `/var/lib/carnet/`, service arrêté (`systemctl stop carnet`).
 - Docker : sauvegarde `serveur/donnees/`, conteneur arrêté.
 - Le serveur est la copie de secours de l'APK : sauvegarde-le (voir ci-dessus).
+- Le serveur garde aussi **une copie de la base par jour** (14 conservées) dans le dossier `sauvegardes/` à côté de la base (`/var/lib/carnet/sauvegardes/`). Cela protège d'une erreur, pas d'une panne du disque : garde quand même une sauvegarde du conteneur ailleurs. Pour restaurer, arrête le service, remplace `carnet.db` par une de ces copies et relance.
+- Cette fonction demande de **mettre à jour le conteneur** (commande de la section *Mettre à jour*) ; l'APK, elle, n'a pas à être réinstallée.
 - Version web : *Réglages → Télécharger un fichier*, à refaire de temps en temps, puis dépose le fichier dans ton cloud (Drive, OneDrive…) depuis le gestionnaire de fichiers du téléphone.
 - En cas de perte : *Réglages → Restauration* (APK et web) ajoute les données d'une sauvegarde sans modifier l'existant.
 

@@ -1,5 +1,5 @@
 """Serveur de synchronisation du Carnet de scores (Python standard, base SQLite)."""
-import hmac, json, os, re, sqlite3, sys, threading, uuid
+import glob, hmac, json, os, re, sqlite3, sys, threading, time, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -136,6 +136,30 @@ def ident_joueur(nom):
     # identique à la fonction identJoueur de l'application
     return "j-" + "-".join(format(ord(x), "x") for x in nom.strip().lower())[:96]
 
+def sauvegarder(garder=14):
+    """Une copie de la base par jour dans le dossier « sauvegardes », à côté de la base (14 conservées)."""
+    dossier = os.path.join(os.path.dirname(BASE), "sauvegardes")
+    os.makedirs(dossier, exist_ok=True)
+    cible = os.path.join(dossier, time.strftime("carnet-%Y-%m-%d.db"))
+    if not os.path.exists(cible):
+        src = sqlite3.connect(BASE)
+        dst = sqlite3.connect(cible + ".tmp")
+        try:
+            src.backup(dst)  # copie cohérente, même pendant une écriture
+        finally:
+            dst.close(); src.close()
+        os.replace(cible + ".tmp", cible)
+    for ancien in sorted(glob.glob(os.path.join(dossier, "carnet-*.db")))[:-garder]:
+        os.remove(ancien)
+
+def boucle_sauvegarde():
+    while True:
+        try:
+            sauvegarder()
+        except Exception as e:
+            print("sauvegarde impossible :", e, file=sys.stderr, flush=True)
+        time.sleep(3600)
+
 if __name__ == "__main__":
     initialiser()
     if len(sys.argv) == 3 and sys.argv[1] == "importer":
@@ -143,4 +167,5 @@ if __name__ == "__main__":
     else:
         if len(JETON) < 12 or JETON.startswith("CHANGE"):
             sys.exit("Définis JETON (12 caractères au minimum) dans docker-compose.yml")
+        threading.Thread(target=boucle_sauvegarde, daemon=True).start()
         ThreadingHTTPServer(("0.0.0.0", int(os.environ.get("PORT", 8765))), Requete).serve_forever()

@@ -42,6 +42,7 @@ User=carnet
 EnvironmentFile=/etc/carnet.env
 ExecStart=/usr/bin/python3 /opt/carnet/serveur.py
 Restart=on-failure
+NoNewPrivileges=true
 
 [Install]
 WantedBy=multi-user.target

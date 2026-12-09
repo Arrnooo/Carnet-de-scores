@@ -43,5 +43,7 @@ fi
 [ -f "$CLE" ] || keytool -genkeypair -keystore "$CLE" -storepass:env MDP_CLE -keypass:env MDP_CLE -alias carnet -keyalg RSA -keysize 3072 -validity 10000 -dname "CN=Carnet de scores"
 apksigner sign --ks "$CLE" --ks-key-alias carnet --ks-pass env:MDP_CLE --out CarnetDeScores.apk "$T/aligne.apk"
 apksigner verify --verbose CarnetDeScores.apk | head -6
+echo "Empreinte de la clé (identique d'une version à l'autre = mise à jour possible) :"
+apksigner verify --print-certs CarnetDeScores.apk | grep "SHA-256"
 aapt dump badging CarnetDeScores.apk | head -8
 rm -rf "$T" CarnetDeScores.apk.idsig
